@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-left">
+
+    <!-- Logo -->
+    <div class="logo" onclick="showToast('Netflix')">
+      <svg viewBox="0 0 111 30" xmlns="http://www.w3.org/2000/svg">
+        <path d="M105.06 14.28l5.94 15.72c-1.76-.25-3.52-.52-5.29-.76l-3.67-9.88-3.75 9.18
+                 c-1.69-.23-3.39-.41-5.09-.59l6.07-14.86L94.94 0h5.08l3.42 9.24L106.8 0h5.14l-6.88 14.28z
+                 M77.46 0v28.34c1.75.07 3.5.16 5.24.28V17.74l8.08 11.3c1.83.12 3.65.27 5.47.46V0h-5.24
+                 v10.74L83.36 0h-5.9zm-19.08 0v27.4c3.54-.04 7.1.03 10.63.2v-4.96c-1.8-.1-3.6-.16-5.4-.18
+                 V15.5h5v-4.9h-5V5h5.4V0H58.38zm-22.22.06V5h5.62v22.16c1.74 0 3.47-.04 5.2-.06V5h5.62V.06H36.16z
+                 m-18.54 0v26.75c1.75-.15 3.5-.28 5.24-.38V14.32l7.52 12.02c.18-.01.36-.02.54-.04
+                 C33.9 26 36.9 25.7 39.9 25.5L32.5 13.2 39.42.06H34.3l-6.8 11.72V.06H22.26V12.9L15.1.06H12.6z
+                 M0 0v30c1.74-.3 3.5-.56 5.25-.8V17.3L11.7 30c1.74-.24 3.48-.47 5.23-.68V0h-5.22v9.72L5.25 0H0z"/>
+      </svg>
+    </div>
+
+    <!-- Nav Links -->
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">TV Shows</a></li>
+      <li><a href="#">Movies</a></li>
+      <li><a href="#">New &amp; Popular</a></li>
+      <li><a href="#">My List</a></li>
+      <li><a href="#">Browse by Languages</a></li>
+    </ul>
+
+  </div>
+
+  <div class="nav-right">
+
+    <!-- Search -->
+    <div class="search-icon" id="searchToggle">
+      <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+    </div>
+    <div class="search-bar" id="searchBar" style="display:none">
+      <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" placeholder="Titles, people, genres" autofocus id="searchInput">
+    </div>
+
+    <!-- Bell -->
+    <div class="bell-icon" onclick="showToast('No new notifications')">
+      <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </div>
+
+    <!-- Avatar + Dropdown -->
+    <div class="avatar-btn">
+      <div class="avatar">U</div>
+      <div class="caret"></div>
+      <div class="profile-menu">
+        <a href="#">👤 Manage Profiles</a>
+        <a href="#">🔄 Transfer Profile</a>
+        <a href="#">⚙️ Account</a>
+        <a href="#">❓ Help Centre</a>
+        <hr>
+        <a href="#">Sign out of Netflix</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO BANNER
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>NOW STREAMING</div>
+    <h1 class="hero-title">Stranger Things</h1>
+    <div class="hero-meta">
+      <span class="match">97% Match</span>
+      <span class="year">2022</span>
+      <span class="rating">TV-14</span>
+      <span class="duration">4 Seasons</span>
+    </div>
+    <p class="hero-desc">
+      When a young boy vanishes, a small town uncovers a mystery involving secret experiments,
+      terrifying supernatural forces, and one very strange little girl from a parallel dimension.
+    </p>
+    <div class="hero-genres">
+      <span class="genre-pill">Sci-Fi</span>
+      <span class="genre-pill">Horror</span>
+      <span class="genre-pill">Drama</span>
+      <span class="genre-pill">Mystery</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-play" onclick="showToast('Starting Stranger Things...')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="black"><polygon points="5,3 19,12 5,21"/></svg>
+        Play
+      </button>
+      <button class="btn-info" onclick="openModal()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16" stroke-width="3"/>
+        </svg>
+        More Info
+      </button>
+    </div>
+  </div>
+
+  <div class="maturity-bar">
+    <div class="maturity-rating">TV-14</div>
+  </div>
+  <div class="hero-bottom-fade"></div>
+</section>
+
+
+<!-- ============================================================
+     CATEGORY TABS
+     ============================================================ -->
+<div class="category-tabs">
+  <button class="tab active" onclick="setTab(this)">For You</button>
+  <button class="tab"        onclick="setTab(this)">TV Shows</button>
+  <button class="tab"        onclick="setTab(this)">Movies</button>
+  <button class="tab"        onclick="setTab(this)">New</button>
+</div>
+
+
+<!-- ============================================================
+     CONTENT ROWS
+     ============================================================ -->
+<div class="content-sections">
+
+  <!-- Continue Watching -->
+  <div class="row-section" style="margin-top:30px">
+    <div class="row-header">
+      <span class="row-title">Continue Watching for You</span>
+      <a class="see-all" href="#">All
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </div>
+    <div class="cards-wrapper" id="continueRow">
+      <button class="arrow-btn prev" onclick="scrollRow('continueRow', -1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cards-track" id="continueTrack"></div>
+      <button class="arrow-btn next" onclick="scrollRow('continueRow', 1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Trending Now -->
+  <div class="row-section">
+    <div class="row-header">
+      <span class="row-title">🔥 Trending Now</span>
+      <a class="see-all" href="#">All
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </div>
+    <div class="cards-wrapper" id="trendingRow">
+      <button class="arrow-btn prev" onclick="scrollRow('trendingRow', -1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cards-track" id="trendingTrack"></div>
+      <button class="arrow-btn next" onclick="scrollRow('trendingRow', 1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top 10 in India Today -->
+  <div class="row-section">
+    <div class="row-header">
+      <span class="row-title">Top 10 in India Today</span>
+      <a class="see-all" href="#">All
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </div>
+    <div class="cards-wrapper" id="top10Row">
+      <button class="arrow-btn prev" onclick="scrollRow('top10Row', -1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cards-track" id="top10Track"></div>
+      <button class="arrow-btn next" onclick="scrollRow('top10Row', 1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- New on Netflix -->
+  <div class="row-section">
+    <div class="row-header">
+      <span class="row-title">New on Netflix</span>
+      <a class="see-all" href="#">All
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </div>
+    <div class="cards-wrapper" id="newRow">
+      <button class="arrow-btn prev" onclick="scrollRow('newRow', -1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cards-track" id="newTrack"></div>
+      <button class="arrow-btn next" onclick="scrollRow('newRow', 1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Award Winners -->
+  <div class="row-section">
+    <div class="row-header">
+      <span class="row-title">🏆 Award-Winning Shows &amp; Films</span>
+      <a class="see-all" href="#">All
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </div>
+    <div class="cards-wrapper" id="awardsRow">
+      <button class="arrow-btn prev" onclick="scrollRow('awardsRow', -1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cards-track" id="awardsTrack"></div>
+      <button class="arrow-btn next" onclick="scrollRow('awardsRow', 1)">
+        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-social">
+    <div class="social-icon" onclick="showToast('Facebook')">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+      </svg>
+    </div>
+    <div class="social-icon" onclick="showToast('Instagram')">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="social-icon" onclick="showToast('Twitter')">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13
+                 a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+      </svg>
+    </div>
+    <div class="social-icon" onclick="showToast('YouTube')">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46
+                 a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58
+                 A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46
+                 a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+        <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="footer-links">
+    <a href="#">Audio Description</a>
+    <a href="#">Help Centre</a>
+    <a href="#">Gift Cards</a>
+    <a href="#">Media Centre</a>
+    <a href="#">Investor Relations</a>
+    <a href="#">Jobs</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Privacy</a>
+    <a href="#">Legal Notices</a>
+    <a href="#">Cookie Preferences</a>
+    <a href="#">Corporate Information</a>
+    <a href="#">Contact Us</a>
+  </div>
+
+  <div class="service-code" onclick="showToast('Service Code: 0051-8764')">Service Code</div>
+  <div style="font-size:12px;color:#555;">© 1997–2024 Netflix, Inc.</div>
+</footer>
+
+
+<!-- ============================================================
+     MORE INFO MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-hero">
+      <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=900&q=80" alt="Stranger Things">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-hero-content">
+        <h2 class="modal-title">Stranger Things</h2>
+        <div style="display:flex;gap:12px;margin-bottom:16px">
+          <button class="btn-play" style="font-size:14px;padding:8px 20px" onclick="showToast('Playing S4 E1...')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="black"><polygon points="5,3 19,12 5,21"/></svg>
+            Play
+          </button>
+          <button class="btn-info" style="font-size:14px;padding:8px 18px" onclick="showToast('Added to My List!')">
+            + My List
+          </button>
+          <div class="icon-btn" onclick="showToast('Liked!')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/>
+              <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-info">
+        <span style="color:#46d369;font-weight:700">97% Match</span>
+        <span style="color:#aaa">2022</span>
+        <span style="border:1px solid #555;padding:1px 8px;font-size:12px;color:#aaa">TV-14</span>
+        <span style="color:#aaa">4 Seasons</span>
+        <span style="border:1px solid #555;padding:1px 8px;font-size:12px;color:#aaa">HD</span>
+      </div>
+      <p class="modal-desc">
+        When a young boy vanishes, a small town uncovers a mystery involving secret experiments,
+        terrifying supernatural forces, and one very strange little girl who appears from a
+        parallel dimension known as the Upside Down.
+      </p>
+      <p class="modal-cast"><strong>Cast:</strong>
+        <span>Millie Bobby Brown, Finn Wolfhard, Winona Ryder, David Harbour, Gaten Matarazzo</span>
+      </p>
+      <p class="modal-cast"><strong>Genres:</strong>
+        <span>Sci-Fi Horror, Supernatural Drama, Mystery</span>
+      </p>
+      <p class="modal-cast"><strong>This show is:</strong>
+        <span>Suspenseful, Scary, Exciting</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div class="toast" id="toast"></div>
+
+
+<!-- ============================================================
+     SCRIPT (loaded last so DOM is ready)
+     ============================================================ -->
+<script src="script.js"></script>
+</body>
+</html>
